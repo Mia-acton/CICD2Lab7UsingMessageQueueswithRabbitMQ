@@ -20,12 +20,12 @@ async def main():
             async for message in messages: 
                 # Process the message; ACK when successful 
                 async with message.process(): 
-                    # Decode the JSON message body 
+                    # Decode the JSON message body
                     order = json.loads(message.body.decode()) 
                     print(f"Received order {order['order_id']}") 
                     # Simulate 12 seconds of processing 
                     await asyncio.sleep(12) 
-                    print(f"Processed: {order['quantity']} x {order['product']}") 
+                    print(f"Processed: {order['quantity']} x {order['product']} ({order['delivery_method']})")
 
 if __name__ == "__main__": 
     asyncio.run(main())
