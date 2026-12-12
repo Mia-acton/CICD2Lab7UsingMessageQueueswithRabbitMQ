@@ -1,0 +1,4 @@
+fastapi==0.141.0
+uvicorn 
+aio-pika 
+python-dotenv
